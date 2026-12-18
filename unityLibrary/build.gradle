@@ -1,0 +1,60 @@
+apply plugin: 'com.android.library'
+apply from: '../shared/keepUnitySymbols.gradle'
+apply from: '../shared/common.gradle'
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation(name: 'tobservicelib-4.3.24', ext:'aar')
+    implementation(name: 'PxrPlatform', ext:'aar')
+    implementation(name: 'LoaderForUnitySDK_1_1_0', ext:'aar')
+    implementation(name: 'capturelib-release', ext:'aar')
+    implementation(name: 'CameraRenderingPlugin', ext:'aar')
+    implementation(name: 'tob_api-release', ext:'aar')
+    implementation(name: 'BAuthLib-1.0.0', ext:'aar')
+    implementation(name: 'com.unity3d.insights', ext:'aar')
+    implementation project(':unityLibrary:xrmanifest.androidlib')
+    implementation project(':unityLibrary:com.unity3d.accessibility.androidlib')
+}
+
+android {
+    namespace "com.unity3d.player"
+    ndkPath "D:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data/PlaybackEngines/AndroidPlayer/NDK"
+    ndkVersion "27.2.12479018"
+
+    compileSdk {
+        version release(36)
+    }
+
+    buildToolsVersion "36.0.0"
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        consumerProguardFiles "proguard-unity.txt"
+        minSdk 29
+        targetSdk 36
+
+        ndk {
+            abiFilters "arm64-v8a"
+            debugSymbolLevel "none"
+        }
+    }
+
+    lint {
+        abortOnError false
+    }
+
+    androidResources {
+        ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~"
+        noCompress = ['.unity3d', '.ress', '.resource', '.obb', '.bundle', '.unityexp'] + unityStreamingAssets.tokenize(', ')
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging true
+        }
+    }
+}

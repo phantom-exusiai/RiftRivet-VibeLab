@@ -1,0 +1,15 @@
+**/build/
+.gradle/
+.idea/
+**/.cxx/
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.log
+*.apk
+*.aab
+*.iml
+vibelab.yaml
+.vibelab/
